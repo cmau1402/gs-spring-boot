@@ -31,7 +31,7 @@ pipeline {
                 -Dpackaging=jar \
                 -Dfile=target/spring-boot-complete-0.0.1-SNAPSHOT.jar \
                 -DrepositoryId=nexus \
-                -Durl=http://host.docker.internal:8081/repository/maven-releases/
+                -Durl=http://172.17.0.2:8081/repository/maven-releases/
                 '''
             }
         }
