@@ -29,7 +29,7 @@ pipeline {
                 -DartifactId=spring-boot-complete \
                 -Dversion=0.0.1-SNAPSHOT \
                 -Dpackaging=jar \
-                -Dfile=target/*.jar \
+                -Dfile=target/spring-boot-complete-0.0.1-SNAPSHOT.jar \
                 -DrepositoryId=nexus \
                 -Durl=http://host.docker.internal:8081/repository/maven-releases/
                 '''
