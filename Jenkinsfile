@@ -35,16 +35,9 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                    mvn deploy:deploy-file \
-                    -DgroupId=com.example \
-                    -DartifactId=spring-boot-complete \
-                    -Dversion=0.0.1-SNAPSHOT \
-                    -Dpackaging=jar \
-                    -Dfile=target/spring-boot-complete-0.0.1-SNAPSHOT.jar \
-                    -DrepositoryId=nexus \
-                    -Durl=http://172.17.0.2:8081/repository/maven-snapshots/ \
-                    -Dusername=$NEXUS_USER \
-                    -Dpassword=$NEXUS_PASS
+                    echo "Testing Credentials"
+                    test -n "$NEXUS_USER" && echo "USER OK"
+                    test -n "$NEXUS_PASS" && echo "PASS OK"
                     '''
                 }
             }
