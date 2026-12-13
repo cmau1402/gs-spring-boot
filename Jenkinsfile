@@ -23,6 +23,13 @@ pipeline {
         }
         stage('Upload to Nexus'){
             steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'nexus-admin',
+                        usernameVariable: 'NEXUS_USER',
+                        passwordVariable: 'NEXUS_PASS',
+                        )
+                    ]){
                 sh '''
                 mvn deploy:deploy-file \
                 -DgroupId=com.example \
@@ -31,7 +38,9 @@ pipeline {
                 -Dpackaging=jar \
                 -Dfile=target/spring-boot-complete-0.0.1-SNAPSHOT.jar \
                 -DrepositoryId=nexus \
-                -Durl=http://172.17.0.2:8081/repository/maven-releases/
+                -Durl=http://172.17.0.2:8081/repository/maven-releases/ \
+                -Dusername=$NEXUS_USER \
+                -Dpassword=$NEXUS_PASS \
                 '''
             }
         }
