@@ -35,9 +35,9 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                    echo "Testing Credentials"
-                    test -n "$NEXUS_USER" && echo "USER OK"
-                    test -n "$NEXUS_PASS" && echo "PASS OK"
+                    curl -v -u $NEXUS_USER:$NEXUS_PASS \
+                    --upload-file target/spring-boot-complete-0.0.1-SNAPSHOT.jar \
+                    http://172.17.0.2:8081/repository/maven-snapshots/com/example/spring-boot-complete/0.0.1-SNAPSHOT/spring-boot-complete-0.0.1-SNAPSHOT.jar
                     '''
                 }
             }
