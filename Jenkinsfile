@@ -21,6 +21,20 @@ pipeline {
                 archiveArtifacts artifacts: 'target/*.jar'
             }
         }
+        stage('Upload to Nexus'){
+            steps {
+                sh '''
+                mvn deploy:deploy-file \
+                -DgroupId=com.example \
+                -DartifactId=spring-boot-complete \
+                -Dversion=0.0.1-SNAPSHOT \
+                -Dpackaging=jar \
+                -Dfile=target/*.jar \
+                -DrepositoryId=nexus \
+                -Durl=http://host.docker.internal:8081/repository/maven-releases/
+                '''
+            }
+        }
     }
     post {
         always {
